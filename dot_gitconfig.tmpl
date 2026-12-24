@@ -29,9 +29,13 @@
 [push]
 	autoSetupRemote = true
 {{- if eq .chezmoi.os "linux" }}
+# Mostly private repos: send the credential first (git >= 2.46), skipping the 401.
+[http "https://github.com/LerianStudio/"]
+	proactiveAuth = basic
 [credential "https://github.com"]
 	helper =
-	helper = !gh auth git-credential
+	# gh ignores store and erase: only start it for get.
+	helper = "!f() { [ \"$1\" = get ] || exit 0; exec gh auth git-credential \"$@\"; }; f"
 [credential "https://gist.github.com"]
 	helper =
 	helper = !gh auth git-credential
