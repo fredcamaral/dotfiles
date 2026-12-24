@@ -21,6 +21,9 @@
 [core]
 	editor = {{ if eq .chezmoi.os "darwin" }}nvim{{ else }}micro{{ end }}
 	pager = less
+[checkout]
+	# parallel file writes; git stays serial below 100 files
+	workers = 8
 [pull]
 	rebase = true
 [push]
